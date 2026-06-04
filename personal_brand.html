@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沐阳 · 个人品牌介绍</title>
+<style>
+  /* ===== 全局重置 & 基础 ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #E8985A;
+    --primary-light: #F2C49B;
+    --primary-soft: #FDF0E4;
+    --bg: #FFFCF8;
+    --bg-warm: #FFF5ED;
+    --text: #3D2E24;
+    --text-secondary: #6B5D55;
+    --text-light: #9B8A7E;
+    --white: #FFFFFF;
+    --card-shadow: 0 4px 24px rgba(232, 152, 90, 0.10);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ===== Hero 区域 ===== */
+  .hero {
+    text-align: center;
+    padding: 48px 24px 56px;
+    background: linear-gradient(180deg, var(--bg-warm) 0%, var(--bg) 100%);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(232,152,90,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(232,152,90,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  /* 头像 */
+  .avatar-wrap {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 28px;
+  }
+  .avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 4px solid var(--white);
+    box-shadow: 0 8px 32px rgba(232, 152, 90, 0.25);
+    background: var(--bg-warm);
+  }
+  .avatar-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 14px;
+    letter-spacing: 2px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 .highlight {
+    color: var(--primary);
+    position: relative;
+  }
+  .hero-subtitle {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    position: relative;
+    z-index: 1;
+    line-height: 1.8;
+  }
+
+  /* 核心数字卡片 */
+  .hero-numbers {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .num-card {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 24px 28px;
+    min-width: 140px;
+    box-shadow: var(--card-shadow);
+    transition: transform var(--transition);
+  }
+  .num-card:hover { transform: translateY(-4px); }
+  .num-card .num {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+  .num-card .num-unit {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .num-card .num-label {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 6px;
+  }
+  .hero-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 32px rgba(232, 152, 90, 0.4);
+    background: #D98B4F;
+  }
+
+  /* ===== 模块通用 ===== */
+  .section {
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px;
+    height: 24px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--card-shadow);
+  }
+
+  /* ===== 个人简介 ===== */
+  .about-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 100px;
+  }
+  .about-text {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+  }
+
+  /* ===== 数据卡 ===== */
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .data-item {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    transition: transform var(--transition);
+    border: 1px solid transparent;
+  }
+  .data-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+  }
+  .data-item .data-num {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+  .data-item .data-unit {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .data-item .data-desc {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* ===== 能力支柱 ===== */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+  }
+  .pillar {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 28px 22px;
+    box-shadow: var(--card-shadow);
+    transition: transform var(--transition);
+    border-top: 3px solid var(--primary-light);
+  }
+  .pillar:hover { transform: translateY(-4px); }
+  .pillar-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .pillar-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .pillar-desc {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ===== 实战经历 ===== */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: 1px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: -28px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    background: var(--primary);
+    border: 3px solid var(--bg);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+  .tl-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+  .tl-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .tl-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ===== 业务方向 ===== */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 28px 24px;
+    box-shadow: var(--card-shadow);
+    transition: transform var(--transition);
+    border: 1px solid transparent;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+  }
+  .service-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .service-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ===== 产品报价 ===== */
+  .pricing {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .price-card {
+    flex: 1;
+    min-width: 210px;
+    max-width: 260px;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    transition: transform var(--transition);
+    border: 2px solid transparent;
+    position: relative;
+  }
+  .price-card:hover {
+    transform: translateY(-6px);
+  }
+  .price-card.featured {
+    border-color: var(--primary-light);
+    background: linear-gradient(180deg, var(--primary-soft) 0%, var(--white) 30%);
+  }
+  .price-card.featured::before {
+    content: '推荐';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 100px;
+  }
+  .price-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .price-amount {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 16px;
+  }
+  .price-amount .yen {
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .price-features {
+    list-style: none;
+    text-align: left;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 2;
+  }
+  .price-features li::before {
+    content: '✓ ';
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .price-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  /* ===== 联系方式 ===== */
+  .contact-card {
+    text-align: center;
+  }
+  .contact-qr {
+    display: inline-block;
+    width: 140px;
+    height: 140px;
+    background: var(--bg-warm);
+    border-radius: var(--radius-sm);
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--text-light);
+    border: 2px dashed var(--primary-light);
+  }
+  .contact-hint {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+
+  /* ===== 页脚 ===== */
+  .footer {
+    text-align: center;
+    padding-top: 40px;
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 640px) {
+    .page { padding: 32px 16px 60px; }
+    .hero { padding: 40px 16px 40px; }
+    .hero h1 { font-size: 26px; }
+    .avatar { width: 110px; height: 110px; }
+    .hero-numbers { flex-direction: column; align-items: center; }
+    .num-card { min-width: 0; width: 100%; max-width: 280px; }
+    .data-grid { grid-template-columns: 1fr 1fr; }
+    .pillars { grid-template-columns: 1fr 1fr; }
+    .services { grid-template-columns: 1fr; }
+    .pricing { flex-direction: column; align-items: center; }
+    .price-card { max-width: 100%; width: 100%; }
+    .card { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ========== 1. Hero 区域 ========== -->
+  <section class="hero">
+    <div class="avatar-wrap">
+      <img src="avatar.jpg" alt="沐阳" class="avatar">
+      <div class="avatar-name">沐阳</div>
+    </div>
+    <div class="hero-tag">人生设计 + 视觉表达</div>
+    <h1>
+      帮你把感受<br>
+      变成<span class="highlight">作品</span>
+    </h1>
+    <p class="hero-subtitle">
+      帮你看清方向，帮你做出作品。<br>人生设计 · 视觉表达 · 内容策略 —— 一条线串起来。
+    </p>
+    <div class="hero-numbers">
+      <div class="num-card">
+        <div class="num">8<span class="num-unit">年+</span></div>
+        <div class="num-label">视觉 &amp; 内容创作</div>
+      </div>
+      <div class="num-card">
+        <div class="num">5<span class="num-unit">年</span></div>
+        <div class="num-label">自媒体实战</div>
+      </div>
+      <div class="num-card">
+        <div class="num">100<span class="num-unit">+</span></div>
+        <div class="num-label">深度对谈人次</div>
+      </div>
+    </div>
+    <a href="https://shaorainfan.github.io/life-os-dashboard/about.html" class="hero-btn" style="display:inline-block;margin-top:32px;padding:14px 36px;background:var(--primary);color:var(--white);border-radius:100px;text-decoration:none;font-size:16px;font-weight:700;transition:all var(--transition);box-shadow:0 6px 24px rgba(232,152,90,0.3);position:relative;z-index:1;letter-spacing:0.5px;">了解沐阳更多……</a>
+  </section>
+
+  <!-- ========== 2. 个人简介 ========== -->
+  <section class="section">
+    <div class="card about-card">
+      <div class="tags">
+        <span class="tag">视觉创作者</span>
+        <span class="tag">内容策略师</span>
+        <span class="tag">表达引导者</span>
+      </div>
+      <p class="about-text">
+        四年视觉创作，四年内容实战，两年深度对话——我的路径从不在一条线上。<br><br>
+        真正让我兴奋的从来不是「拍好一张照片」或「写出一个好标题」，而是<strong>帮一个人看清自己，并把这个「看清」变成能被世界接收的样子</strong>。<br><br>
+        你卡在定位、你有一堆想法说不清、你想被看见但不知道从哪开始——这就是我切入的地方。我做的事介于<strong>设计</strong>和<strong>人生方向引导</strong>之间：一次对话帮你想清楚，一组作品帮你表达出来。<br><br>
+        未来我还想尝试更多：小型成长工作坊、个人品牌训练营、甚至帮一群人一起做「人生设计」。产品会变，但内核不变——让你看见自己，并帮你说出来。
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== 3. 核心数据卡 ========== -->
+  <section class="section">
+    <h2 class="section-title">核心数据</h2>
+    <div class="data-grid">
+      <div class="data-item">
+        <div class="data-num">约8<span class="data-unit">年</span></div>
+        <div class="data-desc">摄影与视觉创作经验</div>
+      </div>
+      <div class="data-item">
+        <div class="data-num">约5<span class="data-unit">年</span></div>
+        <div class="data-desc">自媒体内容持续输出</div>
+      </div>
+      <div class="data-item">
+        <div class="data-num">100<span class="data-unit">+</span></div>
+        <div class="data-desc">深度对谈与引导人次</div>
+      </div>
+      <div class="data-item">
+        <div class="data-num">约<span class="data-unit">万</span></div>
+        <div class="data-desc">单篇内容最高阅读量</div>
+      </div>
+      <div class="data-item">
+        <div class="data-num">海报/文案<span class="data-unit"></span></div>
+        <div class="data-desc">品牌视觉作品产出</div>
+      </div>
+      <div class="data-item">
+        <div class="data-num">表达梳理<span class="data-unit"></span></div>
+        <div class="data-desc">人生方向&个人定位</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. 能力支柱 ========== -->
+  <section class="section">
+    <h2 class="section-title">我能为你做什么</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="pillar-icon">🧭</span>
+        <div class="pillar-name">人生设计引导</div>
+        <div class="pillar-desc">帮你找到方向，理清「我是谁」「我要去哪」「我能做什么」——你不是没有答案，只是还没说清楚。</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">✍️</span>
+        <div class="pillar-name">精准文案</div>
+        <div class="pillar-desc">不是修辞，是找到那句话——让别人一眼就知道「你是干什么的」。</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🎨</span>
+        <div class="pillar-name">视觉表达</div>
+        <div class="pillar-desc">多年视觉审美打磨，帮你把好看和表意合二为一——海报、品牌调性、社交形象。</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">📱</span>
+        <div class="pillar-name">内容策略</div>
+        <div class="pillar-desc">知道什么内容能打动人、能传播。从定位到选题到呈现，全程把关。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. 实战经历 ========== -->
+  <section class="section">
+    <h2 class="section-title">走过的路</h2>
+    <div class="card">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">约 2017 — 2021</div>
+          <div class="tl-title">商业影像创作者</div>
+          <div class="tl-desc">
+            从婚礼纪实起步，逐步拓展至酒店菜品照、活动照、场景照等商业拍摄。从「会拍照」到「懂视觉表达」，练就了对画面情绪和叙事节奏的敏锐直觉。
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">约 2021 — 至今</div>
+          <div class="tl-title">自媒体内容创作者</div>
+          <div class="tl-desc">
+            持续输出成长议题内容，多篇爆款引发共鸣。代表作如「自卑的原因，可能是过度自恋」。四年间积累了从选题、文案到视觉包装的完整内容创作经验。
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">约 2022 — 至今</div>
+          <div class="tl-title">深度对话与表达引导</div>
+          <div class="tl-desc">
+            累计为 100+ 人次提供深度对话，以温和风格和精准洞察获得一致好评。也让我看清了自己的核心能力——帮人把模糊的东西变成清晰的表达。
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">现在</div>
+          <div class="tl-title">内容视觉叙事设计师</div>
+          <div class="tl-desc">
+            把视觉审美、内容策略、表达引导融合在一起。不只做设计，也不只做对话——是两者的交汇处：帮你想清楚、写出来、做成作品。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6. 业务方向 ========== -->
+  <section class="section">
+    <h2 class="section-title">服务方向</h2>
+    <div class="services">
+      <div class="service-card">
+        <div class="service-name">🧭 人生设计轻梳理</div>
+        <div class="service-desc">
+          一次性的结构化对话，帮你理清方向、定位、表达。把「模糊的感受」变成「清晰的下一步」。核心产品。
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-name">🎨 个人品牌视觉表达</div>
+        <div class="service-desc">
+          海报设计 + 个人简介文案 + 社交媒体视觉调性。把「你是谁」变成作品。
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-name">📱 内容策略顾问</div>
+        <div class="service-desc">
+          自媒体定位梳理、内容选题规划、文案方向建议。帮你把想说的话变成能传播的内容。
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-name">🌿 衍生探索中</div>
+        <div class="service-desc">
+          小型成长工作坊、个人品牌训练营、人生设计小组 —— 未来想把一对一的洞察放大成一群人的共创场域。感兴趣可以关注。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 7. 产品报价 ========== -->
+  <section class="section">
+    <h2 class="section-title">产品报价</h2>
+    <div class="pricing">
+      <!-- 入门 -->
+      <div class="price-card">
+        <div class="price-name">🧭 人生设计轻梳理</div>
+        <div class="price-amount"><span class="yen">¥</span>399</div>
+        <ul class="price-features">
+          <li>60分钟结构化对话</li>
+          <li>理清方向与核心定位</li>
+          <li>找到你的「那句话」</li>
+          <li>产出：1份方向梳理纪要</li>
+          <li>单次交付，完成后结束</li>
+        </ul>
+        <div class="price-note">适合：方向模糊、想梳理自己的人</div>
+      </div>
+      <!-- 核心 -->
+      <div class="price-card featured">
+        <div class="price-name">🎨 品牌视觉表达</div>
+        <div class="price-amount"><span class="yen">¥</span>899</div>
+        <ul class="price-features">
+          <li>1次 30分钟需求沟通</li>
+          <li>个人定位梳理 + 表达方向</li>
+          <li>1张个人海报设计</li>
+          <li>1份个人简介文案</li>
+          <li>修改至满意（限2轮）</li>
+          <li>一次性交付，清晰边界</li>
+        </ul>
+        <div class="price-note">适合：想把「自己」变成作品的人</div>
+      </div>
+      <!-- 进阶 -->
+      <div class="price-card">
+        <div class="price-name">📱 内容策略月顾问</div>
+        <div class="price-amount"><span class="yen">¥</span>1,999</div>
+        <ul class="price-features">
+          <li>1次深度定位对话</li>
+          <li>定制月度内容规划</li>
+          <li>每周1次文案方向指导</li>
+          <li>48h内异步文字反馈</li>
+          <li>按月服务，可随时退出</li>
+        </ul>
+        <div class="price-note">适合：想持续做内容但缺方向的人</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 8. 联系方式 ========== -->
+  <section class="section">
+    <h2 class="section-title">联系我</h2>
+    <div class="card contact-card">
+      <p class="contact-hint">扫码添加微信，请备注来意</p>
+      <div class="contact-qr" style="margin:24px auto;overflow:hidden;border-radius:12px;">
+        <img src="qrcode.png" alt="微信二维码" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:10px;">
+      </div>
+      <p style="font-size:13px;color:var(--text-light);">添加后请简单说明您想咨询的服务方向</p>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <div class="footer">
+    <p>沐阳 · 内容视觉叙事设计 · 2026</p>
+  </div>
+
+</div>
+
+</body>
+</html>
